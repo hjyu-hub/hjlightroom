@@ -237,6 +237,7 @@ input[type="range"]::-moz-range-thumb { width: 22px; height: 22px; border-radius
 
 .supa-form { display: grid; gap: 8px; margin-top: 8px; }
 .supa-form input { width: 100%; height: 42px; padding: 0 12px; border-radius: 10px; border: 1px solid var(--line); background: var(--surface-2); color: var(--fg); font-size: 16px; }
+:root.ios-pwa, :root.ios-pwa body { height: var(--app-h, 100%); }
 /* ---------- Lucian UX/UI Prompt 요소 (MIT) · 토큰은 앱 팔레트(어두운 테마 고정)에 연결 ---------- */
 /* Lucian UX/UI Prompt theme tokens · MIT License (c) 2026 Seokwoooo · https://lucianlabs.dev/uxui-prompt/ */
 :root{
@@ -1877,7 +1878,11 @@ function renderPanel() {
   const t = state.tab;
   for (const b of $$('.tab', els.tabs)) b.setAttribute('aria-selected', b.dataset.tab === t ? 'true' : 'false');
   const at = $('.tab[aria-selected="true"]', els.tabs); lensTo(at);
-  if (at && els.tabs.scrollWidth > els.tabs.clientWidth + 2) { const r = at.getBoundingClientRect(), tr = els.tabs.getBoundingClientRect(); els.tabs.scrollBy({ left: r.left - tr.left - (tr.width - r.width) / 2, behavior: 'smooth' }); }
+  /* 선택 탭이 가장자리에 가려졌을 때만 최소한으로 스크롤(눌러서 고른 탭은 이미 보이므로 움직이지 않음, 끝을 넘겨 튀지 않게 범위 제한) */
+  if (at && els.tabs.scrollWidth > els.tabs.clientWidth + 2) {
+    const T = els.tabs, pad = 18, l = at.offsetLeft - T.scrollLeft, d = l < pad ? l - pad : l + at.offsetWidth > T.clientWidth - pad ? l + at.offsetWidth - T.clientWidth + pad : 0;
+    if (d) T.scrollTo({ left: clamp(T.scrollLeft + d, 0, T.scrollWidth - T.clientWidth), behavior: 'smooth' });
+  }
   /* 같은 탭을 다시 그릴 때(프리셋을 눌렀을 때 등)는 타일 줄 스크롤을 그대로 둔다 */
   const keep = t === lastPanelTab && t === 'preset' ? { sx: ($('#strip') || {}).scrollLeft || 0, py: ($('.p-preset', els.panel) || {}).scrollTop || 0 } : null; lastPanelTab = t;
   els.app.dataset.tab = t;
@@ -3038,10 +3043,13 @@ const haptic = (() => {
   const fn = force => {
     const now = performance.now(); if (!force && now - last < 40) return; last = now; fn.count++;
     if (typeof navigator.vibrate === 'function' && !IS_IOS && HAPTIC_MODE !== 'off') { try { navigator.vibrate(6); } catch (e) { } return; }
+    if (IS_IOS) { fn.want = true; return; } /* 아래 touchend/click에서 울림 */
     hapticBy(HAPTIC_MODE);
   };
   fn.count = 0; return fn;
 })();
+/* iOS는 pointerdown/pointerup이 아니라 touchend·click 처리 중에만 스위치 햅틱을 허용 → 요청을 모아 두었다가 그때 한 번 */
+if (IS_IOS) ['touchend', 'click', 'dblclick'].forEach(t => addEventListener(t, () => { if (haptic.want) { haptic.want = false; hapticBy(HAPTIC_MODE); } }));
 function openHapticTest() {
   const b = (m, l) => `<button class="btn" data-sact="hap" data-m="${m}" aria-pressed="${HAPTIC_MODE === m}">${l}</button>`;
   openSheet('haptic', `<h2>진동 테스트</h2><p>버튼을 하나씩 눌러 보세요. <b>진동이 느껴진 버튼</b>을 누르면 앞으로 그 방식을 씁니다(지금 선택된 방식은 밝게 표시).</p>
@@ -3405,6 +3413,12 @@ function toast(msg, ms, opts = {}) {
 
 /* 홈 표시줄 피하기: 아티팩트 iframe 안에선 env(safe-area-inset-bottom)이 0 → 홈 막대가 있는 아이폰이면 탭 막대를 34px 띄움(style.css --dock-b) */
 if (IS_IOS && Math.max(screen.width, screen.height) >= 812 && Math.min(screen.width, screen.height) < 600) document.documentElement.classList.add('home-ind');
+
+/* iOS 홈 화면 앱(standalone): 레이아웃 높이가 상태 막대 높이만큼 짧게 잡혀 아래가 비는 문제 → 화면 높이로 직접 맞춤(style.css --app-h) */
+if (IS_IOS && (navigator.standalone === true || matchMedia('(display-mode: standalone)').matches) && Math.min(screen.width, screen.height) < 600) {
+  const fitH = () => document.documentElement.style.setProperty('--app-h', (innerWidth < innerHeight ? Math.max(screen.width, screen.height) : Math.min(screen.width, screen.height)) + 'px');
+  document.documentElement.classList.add('ios-pwa'); fitH(); addEventListener('resize', fitH);
+}
 'use strict';
 /* ---------- 부분 보정(마스크) · 핀치 확대/이동 ---------- */
 const MASK_MAX = 4, MASK_RES = 640;

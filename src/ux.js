@@ -237,3 +237,9 @@ function toast(msg, ms, opts = {}) {
 
 /* 홈 표시줄 피하기: 아티팩트 iframe 안에선 env(safe-area-inset-bottom)이 0 → 홈 막대가 있는 아이폰이면 탭 막대를 34px 띄움(style.css --dock-b) */
 if (IS_IOS && Math.max(screen.width, screen.height) >= 812 && Math.min(screen.width, screen.height) < 600) document.documentElement.classList.add('home-ind');
+
+/* iOS 홈 화면 앱(standalone): 레이아웃 높이가 상태 막대 높이만큼 짧게 잡혀 아래가 비는 문제 → 화면 높이로 직접 맞춤(style.css --app-h) */
+if (IS_IOS && (navigator.standalone === true || matchMedia('(display-mode: standalone)').matches) && Math.min(screen.width, screen.height) < 600) {
+  const fitH = () => document.documentElement.style.setProperty('--app-h', (innerWidth < innerHeight ? Math.max(screen.width, screen.height) : Math.min(screen.width, screen.height)) + 'px');
+  document.documentElement.classList.add('ios-pwa'); fitH(); addEventListener('resize', fitH);
+}

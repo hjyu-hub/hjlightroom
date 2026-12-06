@@ -28,10 +28,13 @@ const haptic = (() => {
   const fn = force => {
     const now = performance.now(); if (!force && now - last < 40) return; last = now; fn.count++;
     if (typeof navigator.vibrate === 'function' && !IS_IOS && HAPTIC_MODE !== 'off') { try { navigator.vibrate(6); } catch (e) { } return; }
+    if (IS_IOS) { fn.want = true; return; } /* 아래 touchend/click에서 울림 */
     hapticBy(HAPTIC_MODE);
   };
   fn.count = 0; return fn;
 })();
+/* iOS는 pointerdown/pointerup이 아니라 touchend·click 처리 중에만 스위치 햅틱을 허용 → 요청을 모아 두었다가 그때 한 번 */
+if (IS_IOS) ['touchend', 'click', 'dblclick'].forEach(t => addEventListener(t, () => { if (haptic.want) { haptic.want = false; hapticBy(HAPTIC_MODE); } }));
 function openHapticTest() {
   const b = (m, l) => `<button class="btn" data-sact="hap" data-m="${m}" aria-pressed="${HAPTIC_MODE === m}">${l}</button>`;
   openSheet('haptic', `<h2>진동 테스트</h2><p>버튼을 하나씩 눌러 보세요. <b>진동이 느껴진 버튼</b>을 누르면 앞으로 그 방식을 씁니다(지금 선택된 방식은 밝게 표시).</p>

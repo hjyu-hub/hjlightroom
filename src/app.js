@@ -394,7 +394,11 @@ function renderPanel() {
   const t = state.tab;
   for (const b of $$('.tab', els.tabs)) b.setAttribute('aria-selected', b.dataset.tab === t ? 'true' : 'false');
   const at = $('.tab[aria-selected="true"]', els.tabs); lensTo(at);
-  if (at && els.tabs.scrollWidth > els.tabs.clientWidth + 2) { const r = at.getBoundingClientRect(), tr = els.tabs.getBoundingClientRect(); els.tabs.scrollBy({ left: r.left - tr.left - (tr.width - r.width) / 2, behavior: 'smooth' }); }
+  /* 선택 탭이 가장자리에 가려졌을 때만 최소한으로 스크롤(눌러서 고른 탭은 이미 보이므로 움직이지 않음, 끝을 넘겨 튀지 않게 범위 제한) */
+  if (at && els.tabs.scrollWidth > els.tabs.clientWidth + 2) {
+    const T = els.tabs, pad = 18, l = at.offsetLeft - T.scrollLeft, d = l < pad ? l - pad : l + at.offsetWidth > T.clientWidth - pad ? l + at.offsetWidth - T.clientWidth + pad : 0;
+    if (d) T.scrollTo({ left: clamp(T.scrollLeft + d, 0, T.scrollWidth - T.clientWidth), behavior: 'smooth' });
+  }
   /* 같은 탭을 다시 그릴 때(프리셋을 눌렀을 때 등)는 타일 줄 스크롤을 그대로 둔다 */
   const keep = t === lastPanelTab && t === 'preset' ? { sx: ($('#strip') || {}).scrollLeft || 0, py: ($('.p-preset', els.panel) || {}).scrollTop || 0 } : null; lastPanelTab = t;
   els.app.dataset.tab = t;
