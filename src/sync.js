@@ -10,6 +10,7 @@ function setSync(s) {
   if (!els.sheet.hidden && els.sheetBox.dataset.kind === 'manage') openManage();
 }
 function syncBox() {
+  if (!window.claude) return supaBox(); /* 독립 주소: Supabase 로그인 상자(supa.js) */
   const on = store.sync === 'on', wait = store.sync === 'pending';
   const msg = on ? '프리셋과 LUT가 계정에 저장되어, 같은 계정으로 로그인한 폰·패드·노트북에 자동으로 나타납니다.'
     : wait ? '계정에 연결하는 중입니다.'

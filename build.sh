@@ -2,12 +2,13 @@
 # src/ 의 조각을 아티팩트용 단일 HTML(dist/index.html)로 합친다.
 set -e
 cd "$(dirname "$0")"
+mkdir -p dist
 {
   cat src/head.html
   echo "<style>"; cat src/style.css src/ux.css; echo "</style>"
   cat src/body.html
   if [ -f dist/ort.min.js ] && [ -f src/ai.js ]; then echo '<script src="ort.min.js"></script>'; fi
-  echo "<script>"; cat src/gl.js src/xmp.js; [ -f src/ai.js ] && cat src/ai.js; cat src/app.js src/lib.js src/lut.js src/focal.js src/sort.js src/sync.js src/ruler.js src/ux.js src/local.js; echo "</script>"
+  echo "<script>"; cat src/gl.js src/xmp.js; [ -f src/ai.js ] && cat src/ai.js; cat src/app.js src/lib.js src/lut.js src/focal.js src/sort.js src/sync.js src/supa.js src/ruler.js src/ux.js src/local.js; echo "</script>"
 } > dist/index.html
 # 로컬 미리보기용: 아티팩트가 감싸는 것과 같은 뼈대
 {

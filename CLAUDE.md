@@ -13,7 +13,7 @@
 4. 검사: `cd dist && python3 -m http.server 8765 &` 후 `node test/smoke.js` (5개 화면 크기, 결과 5줄). LUT·화각·해상도는 `node test/lutfocal.js`(test/big48.jpg·warm.cube 필요: PIL로 8064×6048 JPEG에 EXIF FocalLengthIn35mmFilm=24, 17³ .cube). AI·보관함을 건드렸으면 `node test/ai.js`(결과 1줄, test/photo.jpg 필요 — 없으면 아무 풍경 JPG). 프리셋 XMP 확인은 `node test/look.js 파일.xmp 사진.jpg`(전후 PNG). 화면이 바뀐 작업만 `node test/smoke.js shots` 후 필요한 PNG 한두 장만 본다.
 5. 배포: 빌드 결과(`docs/` 포함)를 커밋하고 main에 push → 1~2분 뒤 Pages에 반영. 독립 주소 확인은 `cd docs && python3 -m http.server 8766`.
    아티팩트도 갱신하려면 `Artifact`에 `file_path=dist/index.html`(모델 생략 시 유지). 아티팩트 `dev/` 사본은 더 이상 정본 아님.
-6. 독립 주소 차이: `window.claude` 없음 → 프리셋은 localStorage(`hss.presets.v1`), 동기화 꺼짐(Supabase 연결 예정), 저장 결과 시트에 `shareSave`(Web Share → ‘이미지 저장’으로 사진 앱). 서비스 워커 캐시 이름 `hjl-v1` — 모델 파일을 바꾸면 올릴 것. 보관함·프리셋은 주소(origin)별이라 예전 주소와 따로.
+6. 독립 주소 차이: `window.claude` 없음 → 프리셋은 localStorage(`hss.presets.v1`), 동기화는 Supabase(`supa.js`, 관리 시트에서 이메일+비밀번호 로그인), 저장 결과 시트에 `shareSave`(Web Share → ‘이미지 저장’으로 사진 앱). 서비스 워커 캐시 이름 `hjl-v1` — 모델 파일을 바꾸면 올릴 것. 보관함·프리셋은 주소(origin)별이라 예전 주소와 따로.
 
 ## 파일 지도 (src/ — 빌드 시 이 순서로 한 스크립트에 합쳐짐)
 | 파일 | 내용 | 주요 진입점 |
@@ -27,6 +27,7 @@
 | focal.js | 해상도 한도(`capScale`: iOS 16MP·그 외 60MP), EXIF 35mm 환산 화각(`readExif`), 화각 자르기 | `setFocal`, `curFocal`, `decodeCapped` |
 | sort.js | 내 프리셋 정렬(사용자 정의 `order` 필드·이름순 `localeCompare('ko')`·추가순), 관리 시트 손잡이 끌기. 정렬 방식은 localStorage `hss.psort` | `sortedOwn`, `saveOrder` |
 | lib.js | 보관함(IndexedDB `hss-lib`), 자동 저장, 복귀 시 복구(`resume`, `resetGL`) | `saveSource`, `scheduleSave`, `openRec` |
+| supa.js | 독립 주소용 Supabase 동기화. `window.claude.use`와 같은 모양의 흉내(collection/doc/set/update/delete/onSnapshot/where.get)라 initStore·LUT·정렬 코드 그대로. 표 `public.docs`(user_id, col 'main'·'lutstore/parts', id, data jsonb, RLS 본인 행만). main 쓰기는 기기 줄(`hjl.q`)로 오프라인에도 보존, 받기는 시작·복귀·20초마다. 토큰 `hjl.auth`. 표 만드는 SQL은 `supabase.sql` | `SUPA`, `supaBox`, `supaAuth` |
 | sync.js | 동기화 상태(`store.sync`: pending/on/off, 관리 시트 `syncBox()`, 프리셋 탭 '동기화 꺼짐' 칩)·LUT 동기화(메타 `lut_<id>` kind:'lut' + `data/users/<id>/lutstore/parts` 16비트 base64 조각, 33³로 축소, 캐시 스냅샷에서는 삭제 안 함) | `setSync`, `syncLuts`, `uploadLut`, `fetchLut` |
 | ruler.js | 모든 숫자 슬라이더 = Lucian #464 눈금자(관성·스프링·고무줄, 눈금 탭·두 번 탭=기본값). 숨은 `input[type=range]`로 `input`/`change` 이벤트를 보내 기존 처리기 재사용, 밖에서 값을 바꾸면 그 input에 `rsync` 이벤트 | `rulerHTML`, `initRulers`, `ruler` |
 | ux.css / ux.js | Lucian UX/UI Prompt 이식(MIT, 원본 `lucian/`): 스위치 `sw()`(#433), 분할 탭 `seg()`(#416), 미리보기 비교 슬라이더(#060, 셰이더 `uSplit`), 처리 중 카드 `busy()`(#083), 토스트 `toast(msg, ms, {undo, kind})`(#435). 패널·시트를 다시 그린 뒤 `uxAfter(box)`로 탭 손잡이·스위치 애니메이션 복원 | `sw`, `seg`, `uxAfter`, `cmpToggle`, `toast`, `busy` |

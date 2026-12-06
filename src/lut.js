@@ -30,7 +30,7 @@ function parseCube(text) {
   }
   throw new Error('format');
 }
-async function addLut(L) { await lutTx('readwrite', st => st.put(L)); LUTS.list = LUTS.list.filter(x => x.id !== L.id).concat(L); if (state.tab === 'preset') renderPanel(); if (!L.remote) syncLuts(); }
+async function addLut(L) { await lutTx('readwrite', st => st.put(L)); if (store.col && LUTSYNC.docs && !L.remote) setTimeout(syncLuts, 0); /* 새 LUT는 바로 계정에 올림 */ LUTS.list = LUTS.list.filter(x => x.id !== L.id).concat(L); if (state.tab === 'preset') renderPanel(); if (!L.remote) syncLuts(); }
 async function addLutText(text, filename) {
   try { const p = parseCube(text); await addLut({ id: 'l' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6), name: (p.title || filename.replace(/^.*\//, '').replace(/(\.cube)?(\.txt)?$/i, '')).slice(0, 60) || 'LUT', size: p.size, data: p.data, created: Date.now() }); return true; }
   catch (e) { return false; }

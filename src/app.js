@@ -259,9 +259,11 @@ function saveLocal() { try { localStorage.setItem(LS_KEY, JSON.stringify(store.o
 function docOf(p) { return { kind: 'preset', name: p.name, group: p.group || '', json: JSON.stringify(p.values), created: p.created || Date.now(), order: p.order ?? null }; }
 async function initStore() {
   loadLocal();
-  if (!window.claude || !window.claude.use) { setSync('off'); return; }
+  /* 아티팩트면 claude 계정 db, 독립 주소(PWA)면 로그인한 Supabase(supa.js) — 둘 다 같은 모양 */
+  const RT = window.claude && window.claude.use ? window.claude : SUPA.signedIn() ? SUPA : null;
+  if (!RT) { setSync('off'); return; }
   try {
-    const [db, user] = await Promise.all([window.claude.use('db'), window.claude.use('user')]);
+    const [db, user] = await Promise.all([RT.use('db'), RT.use('user')]);
     if (!db || !user) { setSync('off'); return; }
     const uid = await user.id(); if (!uid) { setSync('off'); return; }
     store.col = db.collection('data/users/' + uid); store.db = db; store.uid = uid; setSync('on');
