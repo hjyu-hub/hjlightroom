@@ -47,7 +47,7 @@
 - 격자: `#grid`(body, gl 바로 위·마스크 오버레이 아래) = CSS 배경 선(삼분할+옅은 9분할, filter 없음 — 확대 시 큰 레이어 방지). `layoutStage()`가 gl과 같은 위치·크기로 맞춤, 자르기·확장 탭에선 숨김. 버튼은 `[data-grid-btn]`(상단 아이콘·전체 화면) → `setGrid()`, 상태 `hss.grid`.
 - claude.ai 위쪽 줄(아티팩트 틀)은 페이지 코드로 못 숨김. 대신 `#btnFs` = Fullscreen API, `fullscreenEnabled`일 때만 보임(틀이 allow=fullscreen 안 주면/아이폰은 숨김). 완전히 없애려면 독립 주소 필요.
 - 하단 탭(세로형) = 리퀴드 글래스 캡슐 `.dock`(body, nav#tabs를 감쌈, grid-area panel 위에 겹쳐 뜸) + 선택 렌즈 `.tab-lens`(`lensTo()`, renderPanel에서 호출). 패널은 `--dock-space`만큼 키우고 `.p-body` 아래 여백으로 막대 밑까지 스크롤. 홈 막대 아이폰은 `.home-ind`(ux.js)로 `--dock-b` 34px(iframe은 safe-area 0). 가로형은 `.dock{display:contents}`로 예전 격자 그대로. HIG 근거: Tab bars·Materials(iOS 26). Apple은 탭 5개 이하·넘침 탭 지양을 권하지만 편집 도구 9개라 가로 스크롤 유지(사용자 요청).
-- iOS 홈 화면 앱(standalone)은 레이아웃 높이가 상태 막대만큼 짧게 잡혀 아래가 빔(사용자 확인, iOS 27) → `.ios-pwa`+`--app-h`=화면 높이(ux.js). 탭 막대는 가운데로 끌지 않고 가려진 탭만 범위 안에서 최소 스크롤(튐 방지). iOS 진동은 `haptic.want`로 모았다가 touchend/click에서 울림.
+- iOS 홈 화면 앱(standalone)은 레이아웃 높이가 상태 막대만큼 짧게 잡혀 아래가 빔(사용자 확인, iOS 27) → `.ios-pwa`+`--app-h`=화면 높이(ux.js, **html에만** 적용 — body까지 주면 상태 막대만큼 아래가 잘림, 사용자 확인). 탭 막대는 가운데로 끌지 않고 가려진 탭만 범위 안에서 최소 스크롤(튐 방지). iOS 진동은 `haptic.want`로 모았다가 touchend/click에서 울림.
 - 눈금자 매끄러움: 이동은 `translate3d` 직접 지정+`will-change`, 가장자리 흐림은 마스크 대신 배경색 그라데이션 덮개(`::before/::after`), 말풍선 튐은 WAAPI(강제 레이아웃 없음), 관성은 실제 경과 시간 기준 240Hz 적분.
 - 프리셋 탭을 다시 그릴 때는 타일 줄 스크롤 유지(`renderPanel`의 `keep`), 탭을 새로 열 때만 선택 타일로 이동. `scrollIntoView`는 페이지째 움직일 수 있어 쓰지 않음. 검사 `node test/presettap.js`.
 - 하단 탭 순서: 프리셋·자르기·라이트·컬러·블러·효과·디테일·부분·확장. 아이콘+글자, 폭 64px 고정, 휴대폰은 가로 스크롤 / 가로형은 5열 격자.
