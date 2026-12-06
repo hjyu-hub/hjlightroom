@@ -1,0 +1,143 @@
+/* ---------- Lucian UX/UI Prompt 요소 (MIT) · 토큰은 앱 팔레트(어두운 테마 고정)에 연결 ---------- */
+/* Lucian UX/UI Prompt theme tokens · MIT License (c) 2026 Seokwoooo · https://lucianlabs.dev/uxui-prompt/ */
+:root{
+  --ux-page:var(--bg);--ux-surface:var(--surface);--ux-surface-2:var(--surface-2);--ux-surface-3:var(--line);
+  --ux-ink:var(--fg);--ux-ink-2:color-mix(in srgb,var(--fg) 68%,transparent);--ux-ink-3:var(--fg-dim);
+  --ux-line:rgba(255,255,255,.08);--ux-line-2:rgba(255,255,255,.16);
+  --ux-accent:var(--accent);--ux-accent-2:var(--accent);--ux-accent-soft:color-mix(in srgb,var(--accent) 15%,transparent);--ux-accent-ink:var(--accent-ink);
+  --ux-mint:#7EE8C0;--ux-warn:#FFB26B;--ux-danger:var(--danger);
+  --ux-glass:rgba(255,255,255,.07);--ux-glass-line:rgba(255,255,255,.18);
+  --ux-shadow:rgba(0,0,0,.45);--ux-shadow-strong:rgba(0,0,0,.72);
+  --ux-ease:cubic-bezier(.2,.8,.2,1);--ux-spring:cubic-bezier(.34,1.45,.64,1);
+}
+.ux,.ux *,.ux *::before,.ux *::after{box-sizing:border-box}
+.ux{font-family:inherit;color:var(--ux-ink);-webkit-font-smoothing:antialiased;letter-spacing:-.01em;-webkit-tap-highlight-color:transparent;word-break:keep-all;overflow-wrap:break-word}
+:where(.ux) :is(button,input,textarea,select){font:inherit;color:inherit}
+:where(.ux) button{cursor:pointer}
+.ux :focus-visible{outline:2px solid var(--ux-accent);outline-offset:3px}
+.ux [hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){.ux,.ux *,.ux *::before,.ux *::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important;scroll-behavior:auto!important}}
+
+/* Lucian UX/UI Prompt #433 · MIT License (c) 2026 Seokwoooo · https://lucianlabs.dev/uxui-prompt/#433 — 스위치 부분만 */
+.u433-row{display:flex;align-items:center;gap:12px;font-size:15px;font-weight:550;letter-spacing:-.01em;cursor:pointer;-webkit-user-select:none;user-select:none}
+.u433-in{position:absolute;width:1px;height:1px;margin:0;opacity:0;pointer-events:none}
+.u433-sw{position:relative;flex:none;width:54px;height:32px;margin-left:auto;border-radius:999px;background:var(--ux-surface-3);box-shadow:inset 0 0 0 1px var(--ux-line);transition:background-color .3s var(--ux-ease)}
+.u433-sw::after{content:"";position:absolute;left:3px;top:3px;width:26px;height:26px;border-radius:13px;background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.2),0 3px 8px -2px rgba(0,0,0,.25);transition:transform .55s cubic-bezier(.3,1.5,.5,1),width .3s cubic-bezier(.3,1.5,.5,1)}
+.u433-in:checked+.u433-sw{background:var(--ux-accent)}
+.u433-in:checked+.u433-sw::after{transform:translateX(22px)}
+.u433-row.is-press .u433-sw::after{width:33px}
+.u433-row.is-press .u433-in:checked+.u433-sw::after{transform:translateX(15px)}
+.u433-sw-row{gap:14px}
+.u433-in:focus-visible+span{outline:2px solid var(--ux-accent);outline-offset:3px}
+.u433-sw-row{flex:none;position:relative} /* 앱 배치: 칩 줄 안의 한 항목 */
+
+/* Lucian UX/UI Prompt #416 · MIT License (c) 2026 Seokwoooo · https://lucianlabs.dev/uxui-prompt/#416 — 분할 탭 줄만 */
+.u416-tl{position:relative;display:flex;padding:4px;border-radius:14px;background:var(--ux-surface-2);box-shadow:inset 0 0 0 1px var(--ux-line)}
+.u416-th{position:absolute;top:4px;bottom:4px;left:var(--l,4px);right:var(--r,4px);border-radius:10px;background:var(--ux-surface);box-shadow:0 0 0 1px var(--ux-line),0 1px 2px var(--ux-shadow),0 6px 14px -8px var(--ux-shadow-strong);transition:left var(--tl,.5s) cubic-bezier(.3,1.25,.45,1),right var(--tr,.5s) cubic-bezier(.3,1.25,.45,1)}
+.u416-tab{position:relative;z-index:1;width:88px;height:34px;border:0;border-radius:10px;background:none;font-size:13px;font-weight:650;color:var(--ux-ink-3);transition:color .25s}
+.u416-tab:hover{color:var(--ux-ink-2)}
+.u416-tab[aria-selected="true"]{color:var(--ux-ink)}
+.u416-tab:focus-visible{outline:2px solid var(--ux-accent);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){.u416-th{transition:none!important}}
+.u416-tl{flex:none}.u416-tab{width:auto;min-width:56px;padding:0 12px;white-space:nowrap} /* 앱 배치: 항목 수·글자 길이에 맞춘 칸 너비 */
+
+/* Lucian UX/UI Prompt #060 · MIT License (c) 2026 Seokwoooo · https://lucianlabs.dev/uxui-prompt/#060 — 사진 위에 겹치는 비교 손잡이 */
+.u060{--x:50%;position:absolute;inset:0;z-index:3;pointer-events:none;user-select:none;-webkit-user-select:none}
+.u060:focus-visible{outline:2px solid var(--ux-accent);outline-offset:-4px}
+.u060-line{position:absolute;top:0;bottom:0;left:var(--x);width:2px;margin-left:-1px;background:rgba(255,255,255,.95);box-shadow:0 0 16px rgba(0,0,0,.35);z-index:2;pointer-events:auto;cursor:ew-resize;touch-action:none}
+.u060-line::before{content:"";position:absolute;top:0;bottom:0;left:-18px;right:-18px}
+.u060-hd{position:absolute;top:50%;left:var(--x);width:48px;height:48px;margin:-24px 0 0 -24px;border-radius:50%;background:rgba(255,255,255,.95);color:#16151B;box-shadow:0 12px 26px -8px rgba(0,0,0,.55);display:grid;place-items:center;z-index:3;transition:transform .4s var(--ux-spring),width .3s,height .3s;pointer-events:auto;cursor:ew-resize;touch-action:none}
+.u060-hd:hover{transform:scale(1.06)}
+.u060.drag .u060-hd{transform:scale(1.18)}
+.u060-hd svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;transition:transform .3s var(--ux-spring)}
+.u060.drag .u060-hd svg{transform:scaleX(1.25)}
+.u060-tag{position:absolute;bottom:18px;z-index:4;height:30px;padding:0 12px;border-radius:999px;display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:800;transition:opacity .3s}
+.u060-tag.d{left:16px;background:rgba(255,255,255,.75);color:#7A4A0F}
+.u060-tag.n{right:16px;background:rgba(14,12,40,.6);color:#E6E2FF}
+.u060-tag.fade{opacity:0}
+
+/* Lucian UX/UI Prompt #083 · MIT License (c) 2026 Seokwoooo · https://lucianlabs.dev/uxui-prompt/#083 — 처리 중 카드(머리·막대·보조 줄) */
+.u083{position:relative;width:350px;max-width:calc(100% - 32px);display:flex;flex-direction:column;padding:20px 20px 18px;border-radius:28px;background:var(--ux-surface);box-shadow:0 0 0 1px var(--ux-line),0 30px 60px -36px var(--ux-shadow-strong);overflow:hidden}
+.u083-h{display:flex;align-items:center;gap:10px}
+.u083-h>span:first-child{min-width:0}
+.u083-h b{display:block;font-size:15.5px;font-weight:850;letter-spacing:-.03em}
+.u083-pill{margin-left:auto;flex:none;height:26px;padding:0 10px;border-radius:999px;display:inline-flex;align-items:center;gap:6px;background:color-mix(in srgb,var(--c) 14%,transparent);color:var(--c);font-size:12px;font-weight:800;transition:background-color .4s,color .4s}
+.u083-pill::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor;animation:u083-blink 1.2s ease-in-out infinite}
+@keyframes u083-blink{50%{opacity:.3}}
+.u083-trk{position:relative;height:6px;margin:18px 0 6px;border-radius:3px;background:var(--ux-surface-3);overflow:hidden}
+.u083-seg{position:absolute;top:0;bottom:0;border-radius:inherit;background:var(--ux-accent);transition:opacity .4s}
+.u083-seg.a{animation:u083-a 1.6s cubic-bezier(.65,.05,.35,1) infinite}
+.u083-seg.b{animation:u083-b 1.6s cubic-bezier(.25,.6,.4,1) .55s infinite}
+@keyframes u083-a{0%{left:-35%;right:100%}60%{left:100%;right:-90%}100%{left:100%;right:-90%}}
+@keyframes u083-b{0%{left:-200%;right:100%}60%{left:107%;right:-8%}100%{left:107%;right:-8%}}
+.u083-fill{position:absolute;left:0;top:0;bottom:0;width:100%;border-radius:inherit;background:var(--ux-accent);transform-origin:0 50%;transform:scaleX(var(--p,0));opacity:0;transition:transform .5s var(--ux-ease),opacity .3s,background-color .4s}
+.u083.is-det .u083-seg{opacity:0}
+.u083.is-det .u083-fill{opacity:1}
+.u083-meta{display:flex;justify-content:space-between;font-size:12px;font-weight:700;color:var(--ux-ink-3);font-variant-numeric:tabular-nums}
+
+/* Lucian UX/UI Prompt #435 · MIT License (c) 2026 Seokwoooo · https://lucianlabs.dev/uxui-prompt/#435 — 알림 토스트 */
+.u435.toast-host{position:fixed;z-index:30;left:var(--toast-x,50%);bottom:var(--toast-b,24px);width:var(--toast-w,min(400px,calc(100vw - 32px)));height:0;transform:translateX(-50%);pointer-events:none}
+.u435-rg{position:absolute;left:0;right:0;bottom:0;height:76px}
+.u435-t{position:absolute;left:0;right:0;bottom:0;height:56px;display:flex;align-items:center;gap:11px;padding:0 8px 0 14px;border-radius:16px;background:var(--ux-surface);background:light-dark(var(--ux-surface),var(--ux-surface-2));box-shadow:0 0 0 1px var(--ux-line-2),0 14px 30px -14px var(--ux-shadow-strong),0 2px 6px -2px var(--ux-shadow);transform-origin:50% 100%;transform:translate3d(var(--x,0px),var(--y,0px),0) scale(var(--s,1));opacity:var(--o,1);transition:transform .62s cubic-bezier(.3,1.42,.52,1),opacity .3s var(--ux-ease);touch-action:pan-y;user-select:none;-webkit-user-select:none;cursor:grab;pointer-events:auto}
+.u435-t.is-drag{transition:opacity .3s var(--ux-ease);cursor:grabbing}
+.u435-t>*{transition:opacity .25s var(--ux-ease)}
+.u435-t.is-back>*{opacity:0}
+.u435-ic{position:relative;flex:none;width:22px;height:22px}
+.u435-ic>span{position:absolute;inset:0;border-radius:50%;display:grid;place-items:center;transition:opacity .25s var(--ux-ease),transform .45s cubic-bezier(.34,1.6,.5,1)}
+.u435-ic .ok{background:var(--ux-mint);color:var(--ux-surface)}
+.u435-ic .ok.in{background:var(--ux-accent);color:var(--ux-accent-ink)} /* 앱 추가: 안내 */
+.u435-ic .ok.wn{background:var(--ux-warn);color:var(--ux-accent-ink)} /* 앱 추가: 주의 */
+.u435-ic .bk{background:var(--ux-surface-3);color:var(--ux-ink-2);opacity:0;transform:scale(.4) rotate(-90deg)}
+.u435-ic svg{width:13px;height:13px;fill:none;stroke:currentColor;stroke-width:2.8;stroke-linecap:round;stroke-linejoin:round}
+.u435-ic .ok path{stroke-dasharray:18;stroke-dashoffset:18;animation:u435-draw .4s var(--ux-ease) .22s forwards}
+.u435-t.is-in .u435-ic .ok{animation:u435-pop .5s cubic-bezier(.34,1.7,.5,1) .08s both}
+@keyframes u435-draw{to{stroke-dashoffset:0}}
+@keyframes u435-pop{from{transform:scale(.3)}}
+.u435-t.is-undo .u435-ic .ok{opacity:0;transform:scale(.4) rotate(90deg)}
+.u435-t.is-undo .u435-ic .bk{opacity:1;transform:none}
+.u435-tx{flex:1;min-width:0;display:grid}
+.u435-tx b{grid-area:1/1;font-size:13.5px;font-weight:600;letter-spacing:-.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;transition:opacity .25s var(--ux-ease),transform .35s var(--ux-ease),filter .25s var(--ux-ease)}
+.u435-tx b{white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;font-size:13px;line-height:1.3} /* 앱 배치: 긴 안내문은 두 줄까지 */
+.u435-tx b+b{opacity:0;transform:translateY(7px);filter:blur(3px)}
+.u435-t.is-undo .u435-tx b:first-child{opacity:0;transform:translateY(-7px);filter:blur(3px)}
+.u435-t.is-undo .u435-tx b+b{opacity:1;transform:none;filter:none}
+.u435-un{flex:none;height:28px;padding:0 10px;border:0;border-radius:8px;background:var(--ux-surface-2);background:light-dark(var(--ux-surface-2),var(--ux-surface-3));font-size:12.5px;font-weight:650;color:var(--ux-ink);transition:opacity .2s var(--ux-ease),transform .3s var(--ux-ease),background-color .15s}
+.u435-un:hover{background:var(--ux-surface-3)}
+.u435-t.is-undo .u435-un{opacity:0;transform:scale(.9);pointer-events:none}
+.u435-x{flex:none;width:26px;height:26px;padding:0;border:0;border-radius:8px;display:grid;place-items:center;background:none;color:var(--ux-ink-3);transition:background-color .15s,color .15s}
+.u435-x:hover{background:var(--ux-surface-2);color:var(--ux-ink)}
+.u435-x svg{width:12px;height:12px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round}
+.u435 .u435-un:focus-visible,.u435 .u435-x:focus-visible{outline:2px solid var(--ux-accent);outline-offset:1px}
+.u435-pb{position:absolute;left:16px;right:16px;bottom:0;height:2px;border-radius:2px;overflow:hidden}
+.u435-pb i{display:block;height:100%;border-radius:inherit;background:var(--ux-mint);opacity:.75;transform-origin:0 50%;animation:u435-pb linear forwards}
+.u435-t.is-undo .u435-pb i{background:var(--ux-ink-3)}
+@keyframes u435-pb{from{transform:scaleX(1)}to{transform:scaleX(0)}}
+.u435-rg.is-paused .u435-pb i{animation-play-state:paused}
+@media (prefers-reduced-motion:reduce){.u435-pb{display:none}}
+
+/* Lucian UX/UI Prompt #464 · MIT License (c) 2026 Seokwoooo · https://lucianlabs.dev/uxui-prompt/#464 — 패널 슬라이더를 눈금자로 */
+.u464-bb{position:relative;height:26px;padding:0 11px;border-radius:13px;display:grid;place-items:center;background:var(--ux-accent);color:var(--ux-accent-ink);font-size:13px;font-weight:720;font-variant-numeric:tabular-nums;letter-spacing:-.01em;box-shadow:0 8px 16px -10px var(--ux-accent)}
+.u464-bb.is-tick{animation:u464-tick .32s cubic-bezier(.34,1.8,.5,1)}
+@keyframes u464-tick{40%{transform:scale(1.09)}}
+.u464-vp{position:relative;width:272px;height:50px;margin-top:6px;overflow:hidden;cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none;border-radius:10px;-webkit-mask:linear-gradient(90deg,transparent,#000 24%,#000 76%,transparent);mask:linear-gradient(90deg,transparent,#000 24%,#000 76%,transparent)}
+.u464-vp:active{cursor:grabbing}
+.u464-vp:focus-visible{outline:none}
+.u464-vp:focus-visible .u464-nd{box-shadow:0 0 0 3px color-mix(in srgb,var(--ux-accent) 35%,transparent)}
+.u464-st{position:absolute;left:0;top:0;height:100%;transform:translateX(var(--u464-off,0px))}
+.u464-t{position:absolute;top:8px;font-style:normal;width:2px;height:10px;margin-left:-1px;border-radius:1px;background:var(--ux-line-2)}
+.u464-t.is-maj{top:6px;height:16px;background:var(--ux-ink-3)}
+.u464-t b{position:absolute;top:22px;left:50%;transform:translateX(-50%);font-size:10px;font-weight:650;color:var(--ux-ink-3);font-variant-numeric:tabular-nums;white-space:nowrap}
+.u464-nd{position:absolute;left:50%;top:2px;width:3px;height:24px;margin-left:-1.5px;border-radius:2px;background:var(--ux-accent);box-shadow:0 0 0 0 transparent;transition:box-shadow .2s}
+/* 앱 배치: 행 안에 맞는 크기, 세로 스크롤 허용, 작은 눈금은 배경 무늬로(칸이 수백 개라도 가볍게, 크기·색은 .u464-t와 같음),
+   값 말풍선은 오른쪽 값 칸(기본값이면 차분한 색, 누르면 초기화), 색 슬라이더는 눈금자 아래 얇은 색 띠 */
+.u464-vp{width:auto;height:44px;margin-top:0;touch-action:pan-y;-webkit-mask:none;mask:none} /* 가장자리 흐림: 매 프레임 다시 그려지는 마스크 대신 같은 모양의 배경색 그라데이션 덮개 */
+.u464-vp::before,.u464-vp::after{content:"";position:absolute;top:0;bottom:0;width:24%;z-index:1;pointer-events:none}
+.u464-vp::before{left:0;background:linear-gradient(90deg,var(--surface),transparent)}
+.u464-vp::after{right:0;background:linear-gradient(270deg,var(--surface),transparent)}
+.u464-nd{z-index:2}
+.u464-st{will-change:transform;backface-visibility:hidden}
+.u464-st::before{content:"";position:absolute;left:-1px;top:8px;width:calc(100% + 2px);height:10px;background:repeating-linear-gradient(90deg,var(--ux-line-2) 0 2px,transparent 2px var(--gap,20px))}
+.u464-st.has-trk::after{content:"";position:absolute;left:0;right:0;bottom:2px;height:3px;border-radius:2px;background:var(--trk)}
+.u464-in{position:absolute;width:1px;height:1px;margin:0;opacity:0;pointer-events:none}
+.u464-bb{justify-self:end;min-width:52px;border:0;cursor:pointer}
+.u464-bb:not(.set){background:var(--ux-surface-3);color:var(--ux-ink-2);box-shadow:none}

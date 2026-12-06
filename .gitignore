@@ -1,0 +1,5 @@
+dist/
+node_modules/
+test/*.png
+test/exif-out.jpg
+test/s4-expanded.jpg
